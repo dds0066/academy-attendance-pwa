@@ -1,0 +1,115 @@
+{
+  "name": "학원 출석 관리 시스템",
+  "short_name": "학원출석관리",
+  "description": "학원의 학생 출석을 효율적으로 관리하는 PWA 앱입니다.",
+  "version": "1.0.0",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2563eb",
+  "background_color": "#f3f4f6",
+  "lang": "ko",
+  "categories": ["education", "productivity", "business"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik0xOCAyNEgxOFYxOEgyNEgxOFYyNFpNMTggNDJIMThWMzZIMjRIMThWNDJaTTE4IDYwSDE4VjU0SDI0SDE4VjYwWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTMwIDI0SDMwVjE4SDU0SDMwVjI0Wk0zMCA0MkgzMFYzNkg1NEgzMFY0MlpNMzAgNjBIMzBWNTRINTRIMzBWNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4=",
+      "sizes": "72x72",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik0yNCAzMkgyNFYyNEgzMkgyNFYzMlpNMjQgNTZIMjRWNDhIMzJIMjRWNTZaTTI0IDgwSDI0VjcySDMySDI0VjgwWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTQwIDMySDQwVjI0SDcySDQwVjMyWk00MCA1Nkg0MFY0OEg3Mkg0MFY1NlpNNDAgODBINDBWNzJINzJINDBWODBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4=",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik0zMiA0NEgzMlYzMkg0NEgzMlY0NFpNMzIgNzJIMzJWNjBINDRIMzJWNzJaTTMyIDEwMEgzMlY4OEg0NEgzMlYxMDBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIgNDRINTJWMzJIOTZINTJWNDRaTTUyIDcySDUyVjYwSDk2SDUyVjcyWk01MiAxMDBINTJWODhIOTZINTJWMTAwWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE0NCIgdmlld0JveD0iMCAwIDE0NCAxNDQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik0zNiA0OEgzNlYzNkg0OEgzNlY0OFpNMzYgODBIMzZWNjhINDhIMzZWODBaTTM2IDExMkgzNlYxMDBINDhIMzZWMTEyWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTU2IDQ4SDU2VjM2SDEwOEg1NlY0OFpNNTYgODBINTZWNjhIMTA4SDU2VjgwWk01NiAxMTJINTZWMTAwSDEwOEg1NlYxMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4=",
+      "sizes": "144x144",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik00OCA2NEg0OFY0OEg2NEg0OFY2NFpNNDggMTEySDQ4Vjk2SDY0SDQ4VjExMlpNNDggMTYwSDQ4VjE0NEg2NEg0OFYxNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODAgNjRIODBWNDhIMTQ0SDgwVjY0Wk04MCAxMTJIODBWOTZIMTQ0SDgwVjExMlpNODAgMTYwSDgwVjE0NEgxNDRIODBWMTYwWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik0xMjggMTcwSDEyOFYxMjhIMTcwSDEyOFYxNzBaTTEyOCAyOTlIMTI4VjI1N0gxNzBIMTI4VjI5OVpNMTI4IDQyOEgxMjhWMzg2SDE3MEgxMjhWNDI4WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTIxMyAxNzBIMjEzVjEyOEgzODRIMjEzVjE3MFpNMjEzIDI5OUgyMTNWMjU3SDM4NEgyMTNWMjk5Wk0yMTMgNDI4SDIxM1YzODZIMzg0SDIxM1Y0MjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik00OCA2NEg0OFY0OEg2NEg0OFY2NFpNNDggMTEySDQ4Vjk2SDY0SDQ4VjExMlpNNDggMTYwSDQ4VjE0NEg2NEg0OFYxNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODAgNjRIODBWNDhIMTQ0SDgwVjY0Wk04MCAxMTJIODBWOTZIMTQ0SDgwVjExMlpNODAgMTYwSDgwVjE0NEgxNDRIODBWMTYwWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "학생 관리",
+      "short_name": "학생관리",
+      "description": "학생 정보를 추가하고 수정합니다",
+      "url": "./index.html?view=students",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2IDIxVjE5QzE2IDE3LjkzOTEgMTUuNTc4NiAxNi45MjE3IDE0LjgyODQgMTYuMTcxNkMxNC4wNzgzIDE1LjQyMTQgMTMuMDYwOSAxNSAxMiAxNUg2QzQuOTM5MTQgMTUgMy45MjE3MiAxNS40MjE0IDMuMTcxNTcgMTYuMTcxNkMyLjQyMTQzIDE2LjkyMTcgMiAxNy45MzkxIDIgMTlWMjFNMTMgN0MxMyA5LjIwOTE0IDExLjIwOTEgMTEgOSAxMUM2Ljc5MDg2IDExIDUgOS4yMDkxNCA1IDdDNSA0Ljc5MDg2IDYuNzkwODYgMyA5IDNDMTEuMjA5MSAzIDEzIDQuNzkwODYgMTMgN1pNMjIgMTFMMjAgMTNMMTggMTFNMjIgMTFIMTgiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
+          "sizes": "24x24",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "출석 체크",
+      "short_name": "출석체크",
+      "description": "오늘의 출석 상황을 확인하고 체크합니다",
+      "url": "./index.html?view=attendance",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDZMMTAgMTVMNSAxMCIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=",
+          "sizes": "24x24",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "시간표",
+      "short_name": "시간표",
+      "description": "주간 수업 시간표를 관리합니다",
+      "url": "./index.html?view=schedule",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDZWMTJMMTYgMTQiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+",
+          "sizes": "24x24",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDA1IiBoZWlnaHQ9IjcyMCIgdmlld0JveD0iMCAwIDQwNSA3MjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDUiIGhlaWdodD0iNzIwIiBmaWxsPSIjZjNmNGY2Ii8+CjxyZWN0IHdpZHRoPSI0MDUiIGhlaWdodD0iODAiIGZpbGw9IiMyNTYzZWIiLz4KPHRleHQgeD0iMjAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiPvO7iOybkCDstpzshJ0g6rSA66asPC90ZXh0Pgo8cmVjdCB4PSIyMCIgeT0iMTAwIiB3aWR0aD0iMzY1IiBoZWlnaHQ9IjEyMCIgZmlsbD0id2hpdGUiIHJ4PSI4Ii8+Cjx0ZXh0IHg9IjQwIiB5PSIxMzUiIGZpbGw9IiMzNzM5NTAiIGZvbnQtc2l6ZT0iMTYiPu2VmOyDnSDqtIDrpqw8L3RleHQ+Cjx0ZXh0IHg9IjQwIiB5PSIxNjAiIGZpbGw9IiM2YjcyODAiIGZvbnQtc2l6ZT0iMTQiPuq5gOuvvOyImCDigKIg7KSR67Cx7KKF7ZWp7ISc7JeF64qUPC90ZXh0Pgo8dGV4dCB4PSI0MCIgeT0iMTg1IiBmaWxsPSIjNmI3MjgwIiBmb250LXNpemU9IjE0Ij7smKTripgg7IaZ7JeF7IaR7JmE64qUPC90ZXh0Pgo8L3N2Zz4=",
+      "sizes": "405x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "학생 관리 화면"
+    }
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}

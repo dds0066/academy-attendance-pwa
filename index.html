@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>학원 출석 관리</title>
+    
+    <!-- PWA 설정 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="학원출석관리">
+    
+    <!-- 아이콘 설정 -->
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik00OCA2NEg0OFY0OEg2NEg0OFY2NFpNNDggMTEySDQ4Vjk2SDY0SDQ4VjExMlpNNDggMTYwSDQ4VjE0NEg2NEg0OFYxNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODAgNjRIODBWNDhIMTQ0SDgwVjY0Wk04MCAxMTJIODBWOTZIMTQ0SDgwVjExMlpNODAgMTYwSDgwVjE0NEgxNDRIODBWMTYwWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMjU2M2ViIi8+CjxwYXRoIGQ9Ik00OCA2NEg0OFY0OEg2NEg0OFY2NFpNNDggMTEySDQ4Vjk2SDY0SDQ4VjExMlpNNDggMTYwSDQ4VjE0NEg2NEg0OFYxNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODAgNjRIODBWNDhIMTQ0SDgwVjY0Wk04MCAxMTJIODBWOTZIMTQ0SDgwVjExMlpNODAgMTYwSDgwVjE0NEgxNDRIODBWMTYwWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 커스텀 스타일 -->
+    <style>
+        /* iOS Safari 스타일 조정 */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* 스크롤 스타일 개선 */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        /* 버튼 활성화 효과 */
+        .btn-active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+        
+        /* 모달 애니메이션 */
+        .modal-enter {
+            animation: modalEnter 0.3s ease-out;
+        }
+        
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        /* 터치 하이라이트 제거 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 안전 영역 패딩 */
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* 스와이프 제스처 방지 */
+        .no-swipe {
+            overscroll-behavior: contain;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 no-swipe">
+    <!-- PWA 설치 프롬프트 -->
+    <div id="installPrompt" class="hidden fixed top-0 left-0 right-0 bg-blue-600 text-white p-4 z-50 safe-area-top">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="font-medium">📱 홈 화면에 추가</div>
+                <div class="text-sm opacity-90">빠른 접근을 위해 앱을 설치하세요</div>
+            </div>
+            <div class="flex gap-2">
+                <button id="installBtn" class="bg-white text-blue-600 px-3 py-1 rounded text-sm font-medium">설치</button>
+                <button id="dismissBtn" class="text-white opacity-75 px-2 py-1">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 앱 컨테이너 -->
+    <div id="app" class="min-h-screen">
+        <!-- 로딩 화면 -->
+        <div id="loading" class="fixed inset-0 bg-white flex items-center justify-center z-50">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                    </svg>
+                </div>
+                <div class="text-lg font-medium text-gray-800 mb-2">학원 출석 관리</div>
+                <div class="text-sm text-gray-600">시스템을 준비하고 있습니다...</div>
+                <div class="mt-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- React 앱이 여기에 마운트됩니다 -->
+    </div>
+
+    <!-- React 및 관련 라이브러리 -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Lucide React 아이콘 -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.js"></script>
+
+    <!-- 메인 앱 스크립트 -->
+    <script src="app.js"></script>
+    
+    <!-- 서비스 워커 등록 -->
+    <script>
+        // 서비스 워커 등록
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('✅ SW 등록 성공:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('❌ SW 등록 실패:', error);
+                    });
+            });
+        }
+
+        // PWA 설치 프롬프트
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.remove('hidden');
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`사용자 선택: ${outcome}`);
+                deferredPrompt = null;
+                document.getElementById('installPrompt').classList.add('hidden');
+            }
+        });
+
+        document.getElementById('dismissBtn').addEventListener('click', () => {
+            document.getElementById('installPrompt').classList.add('hidden');
+        });
+
+        // 앱 설치됨 감지
+        window.addEventListener('appinstalled', () => {
+            console.log('✅ PWA 설치 완료');
+            document.getElementById('installPrompt').classList.add('hidden');
+        });
+
+        // 온라인/오프라인 상태 표시
+        function updateOnlineStatus() {
+            const isOnline = navigator.onLine;
+            if (!isOnline) {
+                const offlineNotice = document.createElement('div');
+                offlineNotice.id = 'offlineNotice';
+                offlineNotice.className = 'fixed top-0 left-0 right-0 bg-orange-500 text-white p-2 text-center text-sm z-40';
+                offlineNotice.textContent = '🚫 오프라인 모드 - 데이터가 동기화되지 않을 수 있습니다';
+                document.body.appendChild(offlineNotice);
+            } else {
+                const notice = document.getElementById('offlineNotice');
+                if (notice) notice.remove();
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        
+        // 초기 상태 확인
+        updateOnlineStatus();
+
+        // 화면 방향 잠금 (세로 모드 권장)
+        if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('portrait-primary').catch(() => {
+                // 방향 잠금 실패해도 무시
+            });
+        }
+
+        // 터치 이벤트 최적화
+        document.addEventListener('touchstart', function() {}, { passive: true });
+        document.addEventListener('touchmove', function() {}, { passive: true });
+    </script>
+</body>
+</html>
